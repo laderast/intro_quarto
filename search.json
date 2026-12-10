@@ -74,7 +74,7 @@
     "href": "index.html#one-quarto-doc-many-reports",
     "title": "Introduction to Quarto",
     "section": "One Quarto Doc, Many Reports",
-    "text": "One Quarto Doc, Many Reports\n\nJadey Ryan - Making Next Generation PDFs with Quarto & Typst\n\nshowed how one doc could make many different regional reports"
+    "text": "One Quarto Doc, Many Reports\n\nJadey Ryan - Making Next Generation PDFs with Quarto & Typst\n\nshowed how one doc could generate many different regional reports"
   },
   {
     "objectID": "index.html#install-the-quarto-executable",
