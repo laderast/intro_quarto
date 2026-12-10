@@ -70,6 +70,13 @@
     "text": "One Quarto Doc, Multiple Outputs\n\n\n\n\n\nQuarto Output\n\n\n\n\nWord Docs\nPowerpoints\nWebpages\nManuscripts\nDashboards\n\n\nThe Unreasonable Effectiveness of Quarto"
   },
   {
+    "objectID": "index.html#one-quarto-doc-many-reports",
+    "href": "index.html#one-quarto-doc-many-reports",
+    "title": "Introduction to Quarto",
+    "section": "One Quarto Doc, Many Reports",
+    "text": "One Quarto Doc, Many Reports\n\nJadey Ryan - Making Next Generation PDFs with Quarto & Typst\n\nshowed how one doc could make many different regional reports"
+  },
+  {
     "objectID": "index.html#install-the-quarto-executable",
     "href": "index.html#install-the-quarto-executable",
     "title": "Introduction to Quarto",
@@ -257,19 +264,5 @@
     "title": "Introduction to Quarto",
     "section": "Quarto-live",
     "text": "Quarto-live\nRunnable R/Python code in your web-browser\nhttps://laderast.github.io/degrees_of_freedom"
-  },
-  {
-    "objectID": "demo.html#how-are-penguins-separated-by-species",
-    "href": "demo.html#how-are-penguins-separated-by-species",
-    "title": "A Quarto Example Using Penguins",
-    "section": "How are Penguins separated by species?",
-    "text": "How are Penguins separated by species?\nThis is the breakdown of species by island:\n\n\n\n\n\n\nisland\nAdelie\nChinstrap\nGentoo\n\n\n\n\nBiscoe\n44\n0\n124\n\n\nDream\n56\n68\n0\n\n\nTorgersen\n52\n0\n0"
-  },
-  {
-    "objectID": "demo.html#beaks-by-island",
-    "href": "demo.html#beaks-by-island",
-    "title": "A Quarto Example Using Penguins",
-    "section": "Beaks by Island",
-    "text": "Beaks by Island\nHere is a plot of beak length by beak depth, colored by species:\n\nggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm, color=species)) +\n    geom_point()"
   }
 ]
