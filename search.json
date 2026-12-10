@@ -122,8 +122,8 @@
     "objectID": "index.html#quarto-formats",
     "href": "index.html#quarto-formats",
     "title": "Introduction to Quarto",
-    "section": "2. Quarto Formats",
-    "text": "2. Quarto Formats\n\n\n\nQuarto\nOutput Type\n\n\n\n\nformat: html\nHTML\n\n\nformat: pdf\nPDF\n\n\nformat: docx\nWord\n\n\nformat: revealjs\nSlides\n\n\nformat: pptx\nPowerPoint\n\n\n\nQuarto Article Layout\n\n\nhttps://quarto.org/docs/faq/rmarkdown.html"
+    "section": "Quarto Formats",
+    "text": "Quarto Formats\n\n\n\nQuarto\nOutput Type\n\n\n\n\nformat: html\nHTML\n\n\nformat: pdf\nPDF\n\n\nformat: docx\nWord\n\n\nformat: revealjs\nSlides\n\n\nformat: pptx\nPowerPoint\n\n\n\nQuarto Article Layout\n\n\nhttps://quarto.org/docs/faq/rmarkdown.html"
   },
   {
     "objectID": "index.html#cross-language-support",
@@ -221,7 +221,7 @@
     "href": "index.html#learn-more",
     "title": "Introduction to Quarto",
     "section": "Learn More",
-    "text": "Learn More\n\nWorkshop materials from Andrew Bray: https://github.com/rstudio-conf-2022/rmd-to-quarto\nRepository for this talk: https://github.com/laderast/qmd_rmd"
+    "text": "Learn More\n\nWorkshop materials from Andrew Bray: https://github.com/rstudio-conf-2022/rmd-to-quarto\nRepository for this talk: https://github.com/laderast/qmd_rmd\nJadey Ryan’s Quarto Workshop: https://jadeyryan.quarto.pub/ceds-quarto-workshop/"
   },
   {
     "objectID": "index.html#tabsets",
@@ -263,13 +263,13 @@
     "href": "demo.html#how-are-penguins-separated-by-species",
     "title": "A Quarto Example Using Penguins",
     "section": "How are Penguins separated by species?",
-    "text": "How are Penguins separated by species?\nThis is the breakdown of species by island:\n\n\n     island Adelie Chinstrap Gentoo\n1    Biscoe     44         0    124\n2     Dream     56        68      0\n3 Torgersen     52         0      0"
+    "text": "How are Penguins separated by species?\nThis is the breakdown of species by island:\n\n\n\n\n\n\nisland\nAdelie\nChinstrap\nGentoo\n\n\n\n\nBiscoe\n44\n0\n124\n\n\nDream\n56\n68\n0\n\n\nTorgersen\n52\n0\n0"
   },
   {
     "objectID": "demo.html#beaks-by-island",
     "href": "demo.html#beaks-by-island",
     "title": "A Quarto Example Using Penguins",
     "section": "Beaks by Island",
-    "text": "Beaks by Island\nHere is a plot of beak length by beak depth, colored by species:"
+    "text": "Beaks by Island\nHere is a plot of beak length by beak depth, colored by species:\n\nggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm, color=species)) +\n    geom_point()"
   }
 ]
