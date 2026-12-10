@@ -1,0 +1,492 @@
+---
+title: "Introduction to Quarto"
+author: Ted Laderas
+subtitle: SORA Winter Seminar
+date: 12/07/2026
+format: 
+  revealjs:
+    standalone: true
+    theme: night
+    progress: true
+    footer: <https://laderast.github.io/intro_quarto/>
+incremental: true
+highlight-style: a11y
+---
+
+## Agenda for Today
+
+- What is Quarto?
+- Demo of Quarto
+- Websites, Presentations, and Reports
+- Questions
+
+## About Me
+
+:::: {.columns}
+
+::: {.column width="65%"}
+- Director of Data Science Training, Fred Hutch Translational Data Accelerator
+- [Posit Academy](https://www.posit.co/academy) Data Science Mentor
+- RStudio/Carpentries Certified Instructor
+- LinkedIn: <https://www.linkedin.com/in/ted-laderas-0714a92/>
+- Web: <https://laderast.github.io/>
+:::
+
+::: {.column width="35%"}
+![](ted.jpg)
+:::
+
+::::
+
+# What is Quarto?
+
+## What is Quarto?
+
+- **Reproducible Publishing** System
+- One format, many outputs
+  - Website
+  - Publications
+  - Books
+  - **Dashboards**
+- Rendering: transforming `.qmd` files to output
+- Can parametrize reports
+
+## TL;DR
+
+A single `.qmd` document combines:
+  
+- Text: explanatory text, background, 
+- Code: R, Python, Julia, etc. that is executed at render
+- Results: final outputs: tables, figures, dashboards
+
+## What does code look like in Quarto?
+
+````{.markdown}
+```{{r}}
+library(ggplot2)
+library(palmerpenguins)
+data(penguins)
+
+ggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm)) +
+  geom_point()
+```
+````
+
+## Rendered Output
+
+```{r}
+#| echo: true
+library(ggplot2)
+library(palmerpenguins)
+data(penguins)
+
+ggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm)) +
+  geom_point()
+```
+
+## What does text look like in quarto?
+
+- Plain text, formatted with what is called Markdown
+
+
+
+```
+# Title of my report
+
+This is some explanatory text with a list
+
+- The first item, with **bolding**
+- The second item with *italics*
+```
+
+## Title of my report
+
+This is some explanatory text with a list
+
+- The first item, with **bolding**
+- The second item with *italics*
+
+
+## Quarto Render Cycle
+
+You write, run and render everything in one place.
+
+This means you can parametrize a report (run a report for 2026, 2025, etc.) and generate a report when the data has changed.
+
+## One Quarto Doc, Multiple Outputs
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+![Quarto Output](image169.png)
+:::
+
+::: {.column width="30%"}
+- Word Docs
+- Powerpoints
+- Webpages
+- Manuscripts
+- Dashboards
+
+:::
+::::
+
+[The Unreasonable Effectiveness of Quarto](https://www.jhelvy.com/blog/2026-05-12-quarto-optimal-claude-output/)
+
+
+
+# Quarto Demo
+
+# Getting Started with Quarto
+
+## Install the Quarto Executable
+
+- [Quarto.org](https://quarto.org)
+
+## Start with a Code Editor
+
+- Positron (built in)
+- RStudio
+- Visual Studio Code
+- JupyterLab
+
+Install the appropriate plugin
+
+## .qmd files
+
+- Short for **q**uarto **m**ark**d**own
+- Decoupled from RStudio IDE
+  - plugins for VSCode, JupyterLab and RStudio are available
+  - built into Positron
+- Can still render within RStudio
+
+## Start a Quarto Project
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**File >** 
+**New Project >** 
+**New Directory >** 
+**Quarto Project**
+:::
+
+::: {.column width="50%"}
+![Quarto Project Start](quarto_project.png)
+:::
+::::
+
+
+## Start Rendering
+
+- There is a preview or Render button at the top of your doc 
+- Can also Render with quarto standalone on command line:
+
+```{.bash}
+quarto render my_document.qmd
+```
+
+
+
+## YAML
+
+- Markup Language that is at the front of a quarto document
+- How you specify options in Quarto
+- Consist of parameter name/values
+- Parameters can be nested
+
+```
+---
+title: "Introduction to Quarto"
+author: Ted Laderas
+date: 12/07/2026
+format: docx
+---
+```
+
+## Get Help from LLMs
+
+- Don't try to write the YAML by hand; ask your friendly LLM:
+
+> Make the YAML for a quarto powerpoint document. Use the current date, and title it "Making Plans with Quarto"
+
+```
+---
+title: "Making Plans with Quarto"
+date: "2026-12-09"
+format: pptx
+---
+```
+
+## 2. Quarto Formats
+
+| Quarto | Output Type|
+|:-------|:-----------|
+| [`format: html`](https://quarto.org/docs/output-formats/html-basics.html)|HTML|
+| [`format: pdf`](https://quarto.org/docs/output-formats/pdf-basics.html) |PDF|
+| [`format: docx`](https://quarto.org/docs/output-formats/ms-word.html) |Word|
+| [`format: revealjs`](https://quarto.org/docs/presentations/revealjs/) |Slides|
+| [`format: pptx`](https://quarto.org/docs/presentations/revealjs/) |PowerPoint|
+
+[Quarto Article Layout](https://quarto.org/docs/authoring/article-layout.html)
+
+::: aside
+<https://quarto.org/docs/faq/rmarkdown.html>
+:::
+
+
+## Cross Language Support
+
+- Supports a number of languages:
+    - R
+    - SAS
+    - Python
+    - Julia
+    - Observable
+
+- Can [exchange data between languages using Apache Arrow](https://gist.github.com/hrbrmstr/23355194d1964688596553a0e6a0050a)
+
+## Jupyter Notebook Support
+
+- [Jupyter Notebooks are cross compatible](https://quarto.org/docs/tools/jupyter-lab.html)
+- One command to interchange: 
+
+```{.bash}    
+quarto convert notebook.ipynb
+```
+
+Fast way to publish Jupyter Notebooks!
+
+## Code Chunks
+
+Options are moved to within the code chunk using `#|` (hash-pipe) for each line
+
+## RMarkdown {auto-animate="true"}
+````{.markdown}
+```{{r setup, include=FALSE}}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(DT)
+library(ggimage)
+```
+````
+
+## Quarto {auto-animate="true"}
+
+````{.markdown}
+```{{r}}
+#| label: "setup"
+#| include: false
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(DT)
+library(ggimage)
+```
+````
+
+
+## How is Quarto different from RMarkdown?
+
+- Standardized YAML across formats
+- Decoupled from RStudio
+- More consistent presentation across formats
+
+
+
+## Websites: organize your documents
+
+- Controls [navigation and visibility of documents](https://quarto.org/docs/websites/)
+
+```{markdown}
+#| echo: TRUE
+#| eval: FALSE
+#| filename: _quarto.yml
+#| code-line-numbers: "1-2|4-6|7-13"
+project:
+  type: website
+
+website:
+  title: "Ted Laderas, PhD"
+  description: "Ted's R and Teaching Blog"
+  navbar:
+    right:
+      - teaching.qmd
+      - articles.rmd
+      - blog.qmd
+      - talks.qmd
+      - notebook.ipynb #works for Jupyter notebooks!
+```
+
+## Mix and Match Formats
+
+```{markdown}
+#| echo: TRUE
+#| eval: FALSE
+#| code-line-numbers: "7|8|10"
+#| filename: _quarto.yml
+
+website:
+  title: "Ted Laderas, PhD"
+  description: "Ted's R and Teaching Blog"
+  navbar:
+    right:
+      - teaching.qmd
+      - articles.rmd
+      - blog.qmd
+      - talks.qmd
+      - notebook.ipynb 
+
+```
+
+## Publish your files (on CLI)
+
+`quarto publish` can push and update a number of different kinds of webhosts. 
+You will need credentials to publish to each of these.
+
+[Posit Connect](https://posit.co/products/enterprise/connect) is the enterprise solution, managing user access and report/dashboard hosting.
+
+```{.bash}
+quarto publish gh-pages    # GitHub Pages
+quarto publish quarto-pub  # Quarto.pub 
+quarto publish netlify     # Netlify
+quarto publish connect     # RStudio Connect
+```
+
+::: aside
+<https://quarto.org/docs/publishing/>
+:::
+
+
+
+## Social Implications of Quarto
+
+- Data Scientists / Statisticians can work in their preferred language
+- Can hand off data to different languages
+
+
+
+## Multiple languages
+
+Hand off data objects with multiple languages in a Quarto Document
+
+|Languages|Method|
+|---------|-----|
+|Python <=> R | `{reticulate}`/Apache Arrow or Pandas|
+|R <=> JavaScript |`ojs_define()` function|
+|Python <=> JavaScript | `ojs_define` function|
+
+## Apache Arrow
+
+- "Language Independent Columnar memory format" 
+- Handles very large datasets / CSV files
+- Code example here [Intro to Apache Arrow](https://github.com/laderast/intro_to_arrow) 
+
+## Conclusions
+
+- Quarto supports multiple languages / IDEs
+- Quarto standardizes a lot of outputs
+- Does a better job of one document, many outputs
+- Lots of publishing features (references, figures, etc.)
+
+## Learn More
+
+- Workshop materials from Andrew Bray: <https://github.com/rstudio-conf-2022/rmd-to-quarto>
+- Repository for this talk: <https://github.com/laderast/qmd_rmd>
+
+
+# Thank You! Questions?
+
+
+# Quarto Tricks
+
+
+## Tabsets
+
+````{.markdown}
+::: {.panel-tabset}
+
+### Code
+
+This is where I would put some code:
+
+### Figure
+
+ggpplot code here
+
+:::
+````
+
+## Tabsets
+
+::: {.panel-tabset}
+
+### Code
+
+This is where I would put some code:
+
+````{.markdown}
+```{{r}}
+library(palmerpenguins)
+library(ggplot2)
+data(penguins)
+ggplot(penguins, aes(x=bill_depth_mm, y=bill_length_mm, color = species)) + geom_point()
+```
+````
+
+### Figure
+
+```{r}
+library(palmerpenguins)
+library(ggplot2)
+data(penguins)
+ggplot(penguins, aes(x=bill_depth_mm, y=bill_length_mm, color = species)) + geom_point()
+```
+
+:::
+
+## Code Highlighting
+
+- Incremental highlighting (line by line)
+- Killer app for me
+- Really good for teaching!
+
+````{.markdown}
+```{{r}}
+#| echo: TRUE
+#| eval: FALSE
+#| code-line-numbers: "3|4-6|7"
+library(palmerpenguins)
+library(ggplot2)
+data(penguins)
+ggplot(penguins) + aes(x=bill_depth_mm, 
+                       y=bill_length_mm, 
+                       color = species) + 
+  geom_point()
+```
+````
+
+## Code Highlighting Example
+
+```{r}
+#| echo: TRUE
+#| eval: FALSE
+#| code-line-numbers: "3|4-6|7"
+library(palmerpenguins)
+library(ggplot2)
+data(penguins)
+ggplot(penguins) + aes(x=bill_depth_mm, 
+                       y=bill_length_mm, 
+                       color = species) + 
+  geom_point()
+```
+
+## Quarto-live
+
+Runnable R/Python code in your web-browser
+
+<https://laderast.github.io/degrees_of_freedom>
+
+
+
+

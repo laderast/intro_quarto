@@ -1,0 +1,32 @@
+---
+title: "A Quarto Example Using Penguins"
+format: revealjs
+---
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+library(janitor)
+data(penguins)
+```
+
+There are `r penguins |> filter(island=="Dream") |> nrow()` penguins of Dream Island catalogued this year. 
+
+## How are Penguins separated by species?
+
+This is the breakdown of species by island:
+
+```{r}
+penguins |>
+    tabyl(island, species) |>
+    data.frame()
+```
+
+## Beaks by Island
+
+Here is a plot of beak length by beak depth, colored by species:
+
+```{r}
+ggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm, color=species)) +
+    geom_point()
+```

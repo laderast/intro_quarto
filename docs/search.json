@@ -1,0 +1,730 @@
+[
+  {
+    "objectID": "index.html#agenda-for-today",
+    "href": "index.html#agenda-for-today",
+    "title": "Introduction to Quarto",
+    "section": "Agenda for Today",
+    "text": "Agenda for Today\n\nWhat is Quarto?\nDemo of Quarto\nWebsites, Presentations, and Reports\nQuestions"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Introduction to Quarto",
+    "section": "About Me",
+    "text": "About Me\n\n\n\nDirector of Data Science Training, Fred Hutch Translational Data Accelerator\nPosit Academy Data Science Mentor\nRStudio/Carpentries Certified Instructor\nLinkedIn: https://www.linkedin.com/in/ted-laderas-0714a92/\nWeb: https://laderast.github.io/"
+  },
+  {
+    "objectID": "index.html#what-is-quarto-1",
+    "href": "index.html#what-is-quarto-1",
+    "title": "Introduction to Quarto",
+    "section": "What is Quarto?",
+    "text": "What is Quarto?\n\nReproducible Publishing System\nOne format, many outputs\n\nWebsite\nPublications\nBooks\nDashboards\n\nRendering: transforming .qmd files to output\nCan parametrize reports"
+  },
+  {
+    "objectID": "index.html#qmd-files",
+    "href": "index.html#qmd-files",
+    "title": "Introduction to Quarto",
+    "section": ".qmd files",
+    "text": ".qmd files\n\nShort for quarto markdown\nDecoupled from RStudio IDE\n\nplugins for VSCode, JupyterLab and RStudio are available\nbuilt into Positron\n\nCan still render within RStudio"
+  },
+  {
+    "objectID": "index.html#cross-language-support",
+    "href": "index.html#cross-language-support",
+    "title": "Introduction to Quarto",
+    "section": "Cross Language Support",
+    "text": "Cross Language Support\n\nSupports a number of languages:\n\nR\nSAS\nPython\nJulia\nObservable\n\nCan exchange data between languages using Apache Arrow"
+  },
+  {
+    "objectID": "index.html#jupyter-notebook-support",
+    "href": "index.html#jupyter-notebook-support",
+    "title": "Introduction to Quarto",
+    "section": "Jupyter Notebook Support",
+    "text": "Jupyter Notebook Support\n\nJupyter Notebooks are cross compatible\nOne command to interchange:\n\nquarto convert notebook.ipynb\nFast way to publish Jupyter Notebooks!"
+  },
+  {
+    "objectID": "index.html#code-output-freezing",
+    "href": "index.html#code-output-freezing",
+    "title": "Introduction to Quarto",
+    "section": "Code Output Freezing",
+    "text": "Code Output Freezing\n\nBy default, code is not recomputed\nquarto render --execute will recompute\nOutput is “frozen”\n\nexecute:\n  freeze: auto  # re-render only when source changes"
+  },
+  {
+    "objectID": "index.html#code-chunks",
+    "href": "index.html#code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "Code Chunks",
+    "text": "Code Chunks\nOptions are moved to within the code chunk using #| (hash-pipe) for each line"
+  },
+  {
+    "objectID": "index.html#rmarkdown",
+    "href": "index.html#rmarkdown",
+    "title": "Introduction to Quarto",
+    "section": "RMarkdown",
+    "text": "RMarkdown\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index.html#quarto",
+    "href": "index.html#quarto",
+    "title": "Introduction to Quarto",
+    "section": "Quarto",
+    "text": "Quarto\n```{r}\n#| label: \"setup\"\n#| include: false\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index.html#how-is-quarto-different-from-rmarkdown",
+    "href": "index.html#how-is-quarto-different-from-rmarkdown",
+    "title": "Introduction to Quarto",
+    "section": "How is Quarto different from RMarkdown?",
+    "text": "How is Quarto different from RMarkdown?\n\nStandardized YAML across formats\nDecoupled from RStudio\nMore consistent presentation across formats\nTab Panels\nCode Highlighting"
+  },
+  {
+    "objectID": "index.html#should-i-switch-to-quarto",
+    "href": "index.html#should-i-switch-to-quarto",
+    "title": "Quarto/RMarkdown - What’s Different?",
+    "section": "Should I Switch to Quarto?",
+    "text": "Should I Switch to Quarto?\n\nShould you switch to Quarto? Not necessarily. If you find R Markdown meet your need, you can definitely stay there. It is not imperative to switch. - Yihui Xie\n\n\n\nhttps://yihui.org/en/2022/04/quarto-r-markdown/"
+  },
+  {
+    "objectID": "index.html#some-killer-apps-for-quarto-html",
+    "href": "index.html#some-killer-apps-for-quarto-html",
+    "title": "Introduction to Quarto",
+    "section": "Some Killer Apps for Quarto (HTML)",
+    "text": "Some Killer Apps for Quarto (HTML)\n\nTab Panels\nCode Highlighting"
+  },
+  {
+    "objectID": "index.html#freeze-results-and-avoid-recomputing",
+    "href": "index.html#freeze-results-and-avoid-recomputing",
+    "title": "Introduction to Quarto",
+    "section": "Freeze Results and avoid recomputing",
+    "text": "Freeze Results and avoid recomputing\n\nCreates a _freeze/ directory in your project\nSaves intermediate output\n\n\n\n\n_quarto.yml\n\nproject:\n  title: \"qmd_rmd\"\n  type: website\n  output-dir: docs\n  \nfreeze: true"
+  },
+  {
+    "objectID": "index.html#freeze-results-cli",
+    "href": "index.html#freeze-results-cli",
+    "title": "Introduction to Quarto",
+    "section": "Freeze Results: CLI",
+    "text": "Freeze Results: CLI\n\nResults are frozen with quarto render by default.\nUse --execute to recompute:\n\n\nquarto render . --execute"
+  },
+  {
+    "objectID": "index.html#layout-example",
+    "href": "index.html#layout-example",
+    "title": "Quarto/RMarkdown - What’s Different?",
+    "section": "Layout Example",
+    "text": "Layout Example\n:::: {.columns}\n\n::: {.column width=\"50%\"}\n- Highly customizable\n- Less work than using `<div>` tags\n:::\n\n::: {.column width=\"50%\"}\n- Customizable in terms of layouts\n\n:::\n::::"
+  },
+  {
+    "objectID": "index.html#layout-example-1",
+    "href": "index.html#layout-example-1",
+    "title": "Quarto/RMarkdown - What’s Different?",
+    "section": "Layout Example",
+    "text": "Layout Example\n\n\n\nHighly customizable\nLess work than using <div> tags\n\n\n\nCustomizable in terms of layouts"
+  },
+  {
+    "objectID": "index.html#tabsets",
+    "href": "index.html#tabsets",
+    "title": "Introduction to Quarto",
+    "section": "Tabsets",
+    "text": "Tabsets\n::: {.panel-tabset}\n\n### Code\n\nThis is where I would put some code:\n\n### Figure\n\nggpplot code here\n\n:::"
+  },
+  {
+    "objectID": "index.html#tabsets-1",
+    "href": "index.html#tabsets-1",
+    "title": "Introduction to Quarto",
+    "section": "Tabsets",
+    "text": "Tabsets\n\nCodeFigure\n\n\nThis is where I would put some code:\n```{r}\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins, aes(x=bill_depth_mm, y=bill_length_mm, color = species)) + geom_point()\n```"
+  },
+  {
+    "objectID": "index.html#code-highlighting",
+    "href": "index.html#code-highlighting",
+    "title": "Introduction to Quarto",
+    "section": "Code Highlighting",
+    "text": "Code Highlighting\n\nIncremental highlighting (line by line)\nKiller app for me\nReally good for teaching!\n\n```{r}\n#| echo: TRUE\n#| eval: FALSE\n#| code-line-numbers: \"3|4-6|7\"\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins) + aes(x=bill_depth_mm, \n                       y=bill_length_mm, \n                       color = species) + \n  geom_point()\n```"
+  },
+  {
+    "objectID": "index.html#code-highlighting-example",
+    "href": "index.html#code-highlighting-example",
+    "title": "Introduction to Quarto",
+    "section": "Code Highlighting Example",
+    "text": "Code Highlighting Example\n\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins) + aes(x=bill_depth_mm, \n                       y=bill_length_mm, \n                       color = species) + \n  geom_point()"
+  },
+  {
+    "objectID": "index.html#checklist",
+    "href": "index.html#checklist",
+    "title": "Introduction to Quarto",
+    "section": "Checklist",
+    "text": "Checklist\n\nInstall Quarto and quarto extension for your code editor\nStart a Quarto Project in your editor\nFor your documents: Change your output: to the corresponding format: in your YAML\nUse knitr::convert_chunk_header() to convert your code blocks (outputs a .qmd file)\nRender your files\nFor websites: edit your _quarto.yml file if necessary"
+  },
+  {
+    "objectID": "index.html#start-a-quarto-project",
+    "href": "index.html#start-a-quarto-project",
+    "title": "Introduction to Quarto",
+    "section": "Start a Quarto Project",
+    "text": "Start a Quarto Project\n\n\nFile &gt; New Project &gt; New Directory &gt; Quarto Project\n\n\n\n\nQuarto Project Start"
+  },
+  {
+    "objectID": "index.html#convert-your-rmarkdown-documents",
+    "href": "index.html#convert-your-rmarkdown-documents",
+    "title": "Introduction to Quarto",
+    "section": "2. Convert your Rmarkdown Documents",
+    "text": "2. Convert your Rmarkdown Documents\n\nChange your YAML header\nInstead of output:, use format:"
+  },
+  {
+    "objectID": "index.html#section",
+    "href": "index.html#section",
+    "title": "Introduction to Quarto",
+    "section": "",
+    "text": "---\ntitle: \"Quarto/RMarkdown - What's Different?\"\nauthor: Ted Laderas\nsubtitle: FCT Abuja useR Group\ndate: 9/15/2022\noutput:\n  xaringan::moon_reader:\n    lib_dir: libs\n    css: xaringan-themer.css\n---"
+  },
+  {
+    "objectID": "index.html#section-1",
+    "href": "index.html#section-1",
+    "title": "Introduction to Quarto",
+    "section": "",
+    "text": "---\ntitle: \"Quarto/RMarkdown - What's Different?\"\nauthor: Ted Laderas\nsubtitle: FCT Abuja useR Group\ndate: 9/15/2022\nformat: \n  revealjs:\n    self-contained: true\n    theme: night\n    footer: &lt;https://laderast.github.io/qmd_rmd/&gt;\nincremental: false\nhighlight-style: github\n---"
+  },
+  {
+    "objectID": "index.html#rmarkdownquarto-formats",
+    "href": "index.html#rmarkdownquarto-formats",
+    "title": "Introduction to Quarto",
+    "section": "2. RMarkdown/Quarto Formats",
+    "text": "2. RMarkdown/Quarto Formats\n\n\n\nRMarkdown\nQuarto\n\n\n\n\noutput: html_document\nformat: html\n\n\noutput: pdf_document\nformat: pdf\n\n\noutput: word_document\nformat: docx\n\n\noutput: xaringan\nformat: revealjs\n\n\noutput: ioslides\nformat: revealjs\n\n\noutput: distill\nQuarto Article Layout\n\n\n\n\n\nhttps://quarto.org/docs/faq/rmarkdown.html"
+  },
+  {
+    "objectID": "index.html#convert-your-rmarkdown-code-chunks",
+    "href": "index.html#convert-your-rmarkdown-code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "3. Convert your RMarkdown Code Chunks",
+    "text": "3. Convert your RMarkdown Code Chunks\nknitr::convert_chunk_header() will convert your RMarkdown code chunks into quarto compatible format.\n```{r}\nknitr::convert_chunk_header(\"filename.Rmd\", \n    output = \"filename.qmd\")\n```"
+  },
+  {
+    "objectID": "index.html#converting-code-chunks",
+    "href": "index.html#converting-code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "3. Converting Code Chunks",
+    "text": "3. Converting Code Chunks\n\nOriginal ChunkConverted Chunk\n\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```\n\n\n```{r}\n#| label: \"setup\",\n#| include: FALSE\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index.html#render-via-rstudio-gui",
+    "href": "index.html#render-via-rstudio-gui",
+    "title": "Introduction to Quarto",
+    "section": "4. Render via RStudio GUI",
+    "text": "4. Render via RStudio GUI\n\nRender button in RStudio\n\nquarto::quarto_render()`"
+  },
+  {
+    "objectID": "index.html#render-via-command-line",
+    "href": "index.html#render-via-command-line",
+    "title": "Introduction to Quarto",
+    "section": "4. Render via Command Line",
+    "text": "4. Render via Command Line\n&gt; quarto render &lt;filename&gt;"
+  },
+  {
+    "objectID": "index.html#update-your-_quarto.yml-for-websites",
+    "href": "index.html#update-your-_quarto.yml-for-websites",
+    "title": "Introduction to Quarto",
+    "section": "5. Update your _quarto.yml for websites",
+    "text": "5. Update your _quarto.yml for websites\n\nControls navigation and visibility of documents\n\n\n\n\n_quarto.yml\n\nproject:\n  type: website\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb #works for Jupyter notebooks!"
+  },
+  {
+    "objectID": "index.html#mix-and-match-formats",
+    "href": "index.html#mix-and-match-formats",
+    "title": "Introduction to Quarto",
+    "section": "Mix and Match Formats",
+    "text": "Mix and Match Formats\n\n\n\n_quarto.yml\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb"
+  },
+  {
+    "objectID": "index.html#publish-your-files-on-cli",
+    "href": "index.html#publish-your-files-on-cli",
+    "title": "Introduction to Quarto",
+    "section": "Publish your files (on CLI)",
+    "text": "Publish your files (on CLI)\nquarto publish can push and update a number of different kinds of webhosts. You will need credentials to publish to each of these.\nPosit Connect is the enterprise solution, managing user access and report/dashboard hosting.\nquarto publish gh-pages    # GitHub Pages\nquarto publish quarto-pub  # Quarto.pub \nquarto publish netlify     # Netlify\nquarto publish connect     # RStudio Connect\n\n\nhttps://quarto.org/docs/publishing/"
+  },
+  {
+    "objectID": "index.html#conclusions",
+    "href": "index.html#conclusions",
+    "title": "Introduction to Quarto",
+    "section": "Conclusions",
+    "text": "Conclusions\n\nQuarto supports multiple languages / IDEs\nQuarto standardizes a lot of outputs\nDoes a better job of one document, many outputs\nLots of publishing features (references, figures, etc.)"
+  },
+  {
+    "objectID": "index.html#learn-more",
+    "href": "index.html#learn-more",
+    "title": "Introduction to Quarto",
+    "section": "Learn More",
+    "text": "Learn More\n\nWorkshop materials from Andrew Bray: https://github.com/rstudio-conf-2022/rmd-to-quarto\nRepository for this talk: https://github.com/laderast/qmd_rmd"
+  },
+  {
+    "objectID": "flights_demo.html",
+    "href": "flights_demo.html",
+    "title": "flights_demo",
+    "section": "",
+    "text": "var_f = flight_cols\nviewof xcol_f = Inputs.select(var_f, {label: \"X Variable\", value: var_f[0]})\nviewof ycol_f = Inputs.select(var_f, {label: \"Y Variable\", value: var_f[1]})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlot.rect(transpose(selectedData_f), Plot.bin({fillOpacity: \"count\"}, {x: xcol_f, y: ycol_f})).plot()"
+  },
+  {
+    "objectID": "index.html#multiple-languages",
+    "href": "index.html#multiple-languages",
+    "title": "Introduction to Quarto",
+    "section": "Multiple languages",
+    "text": "Multiple languages\nHand off data objects with multiple languages in a Quarto Document\n\n\n\nLanguages\nMethod\n\n\n\n\nPython &lt;=&gt; R\n{reticulate}/Apache Arrow or Pandas\n\n\nR &lt;=&gt; JavaScript\nojs_define() function\n\n\nPython &lt;=&gt; JavaScript\nojs_define function"
+  },
+  {
+    "objectID": "index.html#apache-arrow",
+    "href": "index.html#apache-arrow",
+    "title": "Introduction to Quarto",
+    "section": "Apache Arrow",
+    "text": "Apache Arrow\n\n“Language Independent Columnar memory format”\nHandles very large datasets / CSV files\nCode example here Intro to Apache Arrow"
+  },
+  {
+    "objectID": "index.html#observableshiny",
+    "href": "index.html#observableshiny",
+    "title": "Quarto/RMarkdown - What’s Different?",
+    "section": "Observable/Shiny",
+    "text": "Observable/Shiny\n\nUse Observable Components (viewof, Observable Plot) with Shiny\nviewof inputs are passed into Shiny’s input opject\nUse ojs_define() function to pass reactives to Observable code chunks\nExample/Demo"
+  },
+  {
+    "objectID": "index2.html#agenda-for-today",
+    "href": "index2.html#agenda-for-today",
+    "title": "Introduction to Quarto",
+    "section": "Agenda for Today",
+    "text": "Agenda for Today\n\nWhat is Quarto?\nDemo of Quarto\nGuide to Converting RMarkdown\nQuestions"
+  },
+  {
+    "objectID": "index2.html#about-me",
+    "href": "index2.html#about-me",
+    "title": "Introduction to Quarto",
+    "section": "About Me",
+    "text": "About Me\n\n\n\nDirector of Data Science Training, Fred Hutch Translational Data Accelerator\nPosit Academy Data Science Mentor\nRStudio/Carpentries Certified Instructor\nLinkedIn: https://www.linkedin.com/in/ted-laderas-0714a92/\nWeb: https://laderast.github.io/"
+  },
+  {
+    "objectID": "index2.html#what-is-quarto-1",
+    "href": "index2.html#what-is-quarto-1",
+    "title": "Introduction to Quarto",
+    "section": "What is Quarto?",
+    "text": "What is Quarto?\n\nReproducible Publishing System\nOne format, many outputs\n\nWebsite\nPublications\nBooks\nDashboards\n\nRendering: transforming .qmd files to output"
+  },
+  {
+    "objectID": "index2.html#tldr",
+    "href": "index2.html#tldr",
+    "title": "Introduction to Quarto",
+    "section": "TL;DR",
+    "text": "TL;DR\nA single .qmd document combines:\n\nText: explanatory text, background,\nCode: R, Python, Julia, etc. that is executed at render\nResults: final outputs: tables, figures, dashboards"
+  },
+  {
+    "objectID": "index2.html#quarto-render-cycle",
+    "href": "index2.html#quarto-render-cycle",
+    "title": "Introduction to Quarto",
+    "section": "Quarto Render Cycle",
+    "text": "Quarto Render Cycle\nYou write, run and render everything in one place."
+  },
+  {
+    "objectID": "index2.html#a-quarto-doc-can-be-transformed-into-multiple-outputs",
+    "href": "index2.html#a-quarto-doc-can-be-transformed-into-multiple-outputs",
+    "title": "Introduction to Quarto",
+    "section": "A Quarto Doc can be Transformed into Multiple Outputs",
+    "text": "A Quarto Doc can be Transformed into Multiple Outputs\n\nWord Docs\nPowerpoints\nWebpages\nManuscripts\nDashboards"
+  },
+  {
+    "objectID": "index2.html#literate-programming",
+    "href": "index2.html#literate-programming",
+    "title": "Introduction to Quarto",
+    "section": "Literate Programming",
+    "text": "Literate Programming\n\nReproducible code - write once, fix, run again\nMix explanatory text and statistical output to produce reports\nFiles start as a mix of text and code\n\nRmarkdown\nQuarto"
+  },
+  {
+    "objectID": "index2.html#yaml",
+    "href": "index2.html#yaml",
+    "title": "Introduction to Quarto",
+    "section": "YAML",
+    "text": "YAML\n\nMarkup Language that is at the front of a quarto document\nHow you specify options in Quarto\nConsist of parameter name/values\nParameters can be nested\n\n---\ntitle: \"Introduction to Quarto\"\nauthor: Ted Laderas\ndate: 12/07/2026\nformat: docx\n---"
+  },
+  {
+    "objectID": "index2.html#qmd-files",
+    "href": "index2.html#qmd-files",
+    "title": "Introduction to Quarto",
+    "section": ".qmd files",
+    "text": ".qmd files\n\nShort for quarto markdown\nDecoupled from RStudio IDE\n\nplugins for VSCode, JupyterLab and RStudio are available\n\nCan still render within RStudio\nRender with quarto standalone on command line:\n\nquarto render my_document.qmd"
+  },
+  {
+    "objectID": "index2.html#cross-language-support",
+    "href": "index2.html#cross-language-support",
+    "title": "Introduction to Quarto",
+    "section": "Cross Language Support",
+    "text": "Cross Language Support\n\nSupports a number of languages:\n\nR\nPython\nJulia\nObservable\n\nCan interchange data between languages using Apache Arrow"
+  },
+  {
+    "objectID": "index2.html#jupyter-notebook-support",
+    "href": "index2.html#jupyter-notebook-support",
+    "title": "Introduction to Quarto",
+    "section": "Jupyter Notebook Support",
+    "text": "Jupyter Notebook Support\n\nJupyter Notebooks are cross compatible\nOne command to interchange:\n\nquarto convert notebook.ipynb\nFast way to publish Jupyter Notebooks!"
+  },
+  {
+    "objectID": "index2.html#code-output-freezing",
+    "href": "index2.html#code-output-freezing",
+    "title": "Introduction to Quarto",
+    "section": "Code Output Freezing",
+    "text": "Code Output Freezing\n\nBy default, code is not recomputed\nquarto render --execute will recompute\nOutput is “frozen”\n\nexecute:\n  freeze: auto  # re-render only when source changes"
+  },
+  {
+    "objectID": "index2.html#code-chunks",
+    "href": "index2.html#code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "Code Chunks",
+    "text": "Code Chunks\nOptions are moved to within the code chunk using #| (hash-pipe) for each line"
+  },
+  {
+    "objectID": "index2.html#rmarkdown",
+    "href": "index2.html#rmarkdown",
+    "title": "Introduction to Quarto",
+    "section": "RMarkdown",
+    "text": "RMarkdown\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index2.html#quarto",
+    "href": "index2.html#quarto",
+    "title": "Introduction to Quarto",
+    "section": "Quarto",
+    "text": "Quarto\n```{r}\n#| label: \"setup\"\n#| include: false\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index2.html#how-is-quarto-different-from-rmarkdown",
+    "href": "index2.html#how-is-quarto-different-from-rmarkdown",
+    "title": "Introduction to Quarto",
+    "section": "How is Quarto different from RMarkdown?",
+    "text": "How is Quarto different from RMarkdown?\n\nStandardized YAML across formats\nDecoupled from RStudio\nMore consistent presentation across formats\nTab Panels\nCode Highlighting"
+  },
+  {
+    "objectID": "index2.html#some-killer-apps-for-quarto-html",
+    "href": "index2.html#some-killer-apps-for-quarto-html",
+    "title": "Introduction to Quarto",
+    "section": "Some Killer Apps for Quarto (HTML)",
+    "text": "Some Killer Apps for Quarto (HTML)\n\nTab Panels\nCode Highlighting"
+  },
+  {
+    "objectID": "index2.html#tabsets",
+    "href": "index2.html#tabsets",
+    "title": "Introduction to Quarto",
+    "section": "Tabsets",
+    "text": "Tabsets\n::: {.panel-tabset}\n\n### Code\n\nThis is where I would put some code:\n\n### Figure\n\nggpplot code here\n\n:::"
+  },
+  {
+    "objectID": "index2.html#tabsets-1",
+    "href": "index2.html#tabsets-1",
+    "title": "Introduction to Quarto",
+    "section": "Tabsets",
+    "text": "Tabsets\n\nCodeFigure\n\n\nThis is where I would put some code:\n```{r}\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins, aes(x=bill_depth_mm, y=bill_length_mm, color = species)) + geom_point()\n```"
+  },
+  {
+    "objectID": "index2.html#code-highlighting",
+    "href": "index2.html#code-highlighting",
+    "title": "Introduction to Quarto",
+    "section": "Code Highlighting",
+    "text": "Code Highlighting\n\nIncremental highlighting (line by line)\nKiller app for me\nReally good for teaching!\n\n```{r}\n#| echo: TRUE\n#| eval: FALSE\n#| code-line-numbers: \"3|4-6|7\"\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins) + aes(x=bill_depth_mm, \n                       y=bill_length_mm, \n                       color = species) + \n  geom_point()\n```"
+  },
+  {
+    "objectID": "index2.html#code-highlighting-example",
+    "href": "index2.html#code-highlighting-example",
+    "title": "Introduction to Quarto",
+    "section": "Code Highlighting Example",
+    "text": "Code Highlighting Example\n\nlibrary(palmerpenguins)\nlibrary(ggplot2)\ndata(penguins)\nggplot(penguins) + aes(x=bill_depth_mm, \n                       y=bill_length_mm, \n                       color = species) + \n  geom_point()"
+  },
+  {
+    "objectID": "index2.html#checklist",
+    "href": "index2.html#checklist",
+    "title": "Introduction to Quarto",
+    "section": "Checklist",
+    "text": "Checklist\n\nInstall Quarto and quarto extension for your code editor\nStart a Quarto Project in your editor\nFor your documents: Change your output: to the corresponding format: in your YAML\nUse knitr::convert_chunk_header() to convert your code blocks (outputs a .qmd file)\nRender your files\nFor websites: edit your _quarto.yml file if necessary"
+  },
+  {
+    "objectID": "index2.html#start-a-quarto-project",
+    "href": "index2.html#start-a-quarto-project",
+    "title": "Introduction to Quarto",
+    "section": "1. Start a Quarto Project",
+    "text": "1. Start a Quarto Project\n\n\nFile &gt; New Project &gt; New Directory &gt; Quarto Project\n\n\n\n\nQuarto Project Start"
+  },
+  {
+    "objectID": "index2.html#convert-your-rmarkdown-documents",
+    "href": "index2.html#convert-your-rmarkdown-documents",
+    "title": "Introduction to Quarto",
+    "section": "2. Convert your Rmarkdown Documents",
+    "text": "2. Convert your Rmarkdown Documents\n\nChange your YAML header\nInstead of output:, use format:"
+  },
+  {
+    "objectID": "index2.html#section",
+    "href": "index2.html#section",
+    "title": "Introduction to Quarto",
+    "section": "",
+    "text": "---\ntitle: \"Quarto/RMarkdown - What's Different?\"\nauthor: Ted Laderas\nsubtitle: FCT Abuja useR Group\ndate: 9/15/2022\noutput:\n  xaringan::moon_reader:\n    lib_dir: libs\n    css: xaringan-themer.css\n---"
+  },
+  {
+    "objectID": "index2.html#section-1",
+    "href": "index2.html#section-1",
+    "title": "Introduction to Quarto",
+    "section": "",
+    "text": "---\ntitle: \"Quarto/RMarkdown - What's Different?\"\nauthor: Ted Laderas\nsubtitle: FCT Abuja useR Group\ndate: 9/15/2022\nformat: \n  revealjs:\n    self-contained: true\n    theme: night\n    footer: &lt;https://laderast.github.io/qmd_rmd/&gt;\nincremental: false\nhighlight-style: github\n---"
+  },
+  {
+    "objectID": "index2.html#rmarkdownquarto-formats",
+    "href": "index2.html#rmarkdownquarto-formats",
+    "title": "Introduction to Quarto",
+    "section": "2. RMarkdown/Quarto Formats",
+    "text": "2. RMarkdown/Quarto Formats\n\n\n\nRMarkdown\nQuarto\n\n\n\n\noutput: html_document\nformat: html\n\n\noutput: pdf_document\nformat: pdf\n\n\noutput: word_document\nformat: docx\n\n\noutput: xaringan\nformat: revealjs\n\n\noutput: ioslides\nformat: revealjs\n\n\noutput: distill\nQuarto Article Layout\n\n\n\n\n\nhttps://quarto.org/docs/faq/rmarkdown.html"
+  },
+  {
+    "objectID": "index2.html#convert-your-rmarkdown-code-chunks",
+    "href": "index2.html#convert-your-rmarkdown-code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "3. Convert your RMarkdown Code Chunks",
+    "text": "3. Convert your RMarkdown Code Chunks\nknitr::convert_chunk_header() will convert your RMarkdown code chunks into quarto compatible format.\n```{r}\nknitr::convert_chunk_header(\"filename.Rmd\", \n    output = \"filename.qmd\")\n```"
+  },
+  {
+    "objectID": "index2.html#converting-code-chunks",
+    "href": "index2.html#converting-code-chunks",
+    "title": "Introduction to Quarto",
+    "section": "3. Converting Code Chunks",
+    "text": "3. Converting Code Chunks\n\nOriginal ChunkConverted Chunk\n\n\n```{r setup, include=FALSE}\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```\n\n\n```{r}\n#| label: \"setup\",\n#| include: FALSE\nknitr::opts_chunk$set(echo = TRUE)\nlibrary(tidyverse)\nlibrary(DT)\nlibrary(ggimage)\n```"
+  },
+  {
+    "objectID": "index2.html#render-via-rstudio-gui",
+    "href": "index2.html#render-via-rstudio-gui",
+    "title": "Introduction to Quarto",
+    "section": "4. Render via RStudio GUI",
+    "text": "4. Render via RStudio GUI\n\nRender button in RStudio\n\nquarto::quarto_render()`"
+  },
+  {
+    "objectID": "index2.html#render-via-command-line",
+    "href": "index2.html#render-via-command-line",
+    "title": "Introduction to Quarto",
+    "section": "4. Render via Command Line",
+    "text": "4. Render via Command Line\n&gt; quarto render &lt;filename&gt;"
+  },
+  {
+    "objectID": "index2.html#update-your-_quarto.yml-for-websites",
+    "href": "index2.html#update-your-_quarto.yml-for-websites",
+    "title": "Introduction to Quarto",
+    "section": "5. Update your _quarto.yml for websites",
+    "text": "5. Update your _quarto.yml for websites\n\nControls navigation and visibility of documents\n\n\n\n\n_quarto.yml\n\nproject:\n  type: website\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb #works for Jupyter notebooks!"
+  },
+  {
+    "objectID": "index2.html#mix-and-match-formats",
+    "href": "index2.html#mix-and-match-formats",
+    "title": "Introduction to Quarto",
+    "section": "Mix and Match Formats",
+    "text": "Mix and Match Formats\n\n\n\n_quarto.yml\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb"
+  },
+  {
+    "objectID": "index2.html#publish-your-files-on-cli",
+    "href": "index2.html#publish-your-files-on-cli",
+    "title": "Introduction to Quarto",
+    "section": "Publish your files (on CLI)",
+    "text": "Publish your files (on CLI)\nquarto publish can push and update a number of different kinds of webhosts. You will need credentials to publish to each of these.\nPosit Connect is the enterprise solution, managing user access and report/dashboard hosting.\nquarto publish gh-pages    # GitHub Pages\nquarto publish quarto-pub  # Quarto.pub \nquarto publish netlify     # Netlify\nquarto publish connect     # RStudio Connect\n\n\nhttps://quarto.org/docs/publishing/"
+  },
+  {
+    "objectID": "index2.html#multiple-languages",
+    "href": "index2.html#multiple-languages",
+    "title": "Introduction to Quarto",
+    "section": "Multiple languages",
+    "text": "Multiple languages\nHand off data objects with multiple languages in a Quarto Document\n\n\n\nLanguages\nMethod\n\n\n\n\nPython &lt;=&gt; R\n{reticulate}/Apache Arrow or Pandas\n\n\nR &lt;=&gt; JavaScript\nojs_define() function\n\n\nPython &lt;=&gt; JavaScript\nojs_define function"
+  },
+  {
+    "objectID": "index2.html#apache-arrow",
+    "href": "index2.html#apache-arrow",
+    "title": "Introduction to Quarto",
+    "section": "Apache Arrow",
+    "text": "Apache Arrow\n\n“Language Independent Columnar memory format”\nHandles very large datasets / CSV files\nCode example here Intro to Apache Arrow"
+  },
+  {
+    "objectID": "index2.html#observableshiny",
+    "href": "index2.html#observableshiny",
+    "title": "Introduction to Quarto",
+    "section": "Observable/Shiny",
+    "text": "Observable/Shiny\n\nUse Observable Components (viewof, Observable Plot) with Shiny\nviewof inputs are passed into Shiny’s input opject\nUse ojs_define() function to pass reactives to Observable code chunks\nExample/Demo"
+  },
+  {
+    "objectID": "index2.html#conclusions",
+    "href": "index2.html#conclusions",
+    "title": "Introduction to Quarto",
+    "section": "Conclusions",
+    "text": "Conclusions\n\nQuarto supports multiple languages / IDEs\nQuarto standardizes a lot of outputs\nDoes a better job of one document, many outputs\nLots of publishing features (references, figures, etc.)"
+  },
+  {
+    "objectID": "index2.html#learn-more",
+    "href": "index2.html#learn-more",
+    "title": "Introduction to Quarto",
+    "section": "Learn More",
+    "text": "Learn More\n\nWorkshop materials from Andrew Bray: https://github.com/rstudio-conf-2022/rmd-to-quarto\nRepository for this talk: https://github.com/laderast/qmd_rmd"
+  },
+  {
+    "objectID": "index2.html#freeze-results-and-avoid-recomputing",
+    "href": "index2.html#freeze-results-and-avoid-recomputing",
+    "title": "Introduction to Quarto",
+    "section": "Freeze Results and avoid recomputing",
+    "text": "Freeze Results and avoid recomputing\n\nCreates a _freeze/ directory in your project\nSaves intermediate output\n\n\n\n\n_quarto.yml\n\nproject:\n  title: \"qmd_rmd\"\n  type: website\n  output-dir: docs\n  \nfreeze: true"
+  },
+  {
+    "objectID": "index2.html#freeze-results-cli",
+    "href": "index2.html#freeze-results-cli",
+    "title": "Introduction to Quarto",
+    "section": "Freeze Results: CLI",
+    "text": "Freeze Results: CLI\n\nResults are frozen with quarto render by default.\nUse --execute to recompute:\n\n\nquarto render . --execute"
+  },
+  {
+    "objectID": "index.html#tldr",
+    "href": "index.html#tldr",
+    "title": "Introduction to Quarto",
+    "section": "TL;DR",
+    "text": "TL;DR\nA single .qmd document combines:\n\nText: explanatory text, background,\nCode: R, Python, Julia, etc. that is executed at render\nResults: final outputs: tables, figures, dashboards"
+  },
+  {
+    "objectID": "index.html#what-does-code-look-like-in-quarto",
+    "href": "index.html#what-does-code-look-like-in-quarto",
+    "title": "Introduction to Quarto",
+    "section": "What does code look like in Quarto?",
+    "text": "What does code look like in Quarto?\n```{r}\nlibrary(ggplot2)\nlibrary(palmerpenguins)\ndata(penguins)\n\nggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm)) +\n  geom_point()\n```"
+  },
+  {
+    "objectID": "index.html#rendered-output",
+    "href": "index.html#rendered-output",
+    "title": "Introduction to Quarto",
+    "section": "Rendered Output",
+    "text": "Rendered Output\n\nlibrary(ggplot2)\nlibrary(palmerpenguins)\ndata(penguins)\n\nggplot(penguins, aes(x=bill_length_mm, y=bill_depth_mm)) +\n  geom_point()"
+  },
+  {
+    "objectID": "index.html#quarto-render-cycle",
+    "href": "index.html#quarto-render-cycle",
+    "title": "Introduction to Quarto",
+    "section": "Quarto Render Cycle",
+    "text": "Quarto Render Cycle\nYou write, run and render everything in one place.\nThis means you can parametrize a report (run a report for 2026, 2025, etc.) and generate a report when the data has changed."
+  },
+  {
+    "objectID": "index.html#a-quarto-doc-can-be-transformed-into-multiple-outputs",
+    "href": "index.html#a-quarto-doc-can-be-transformed-into-multiple-outputs",
+    "title": "Introduction to Quarto",
+    "section": "A Quarto Doc can be Transformed into Multiple Outputs",
+    "text": "A Quarto Doc can be Transformed into Multiple Outputs\n\n\n\n\n\nQuarto Output\n\n\n\n\nWord Docs\nPowerpoints\nWebpages\nManuscripts\nDashboards\n\n\nThe Unreasonable Effectiveness of Quarto"
+  },
+  {
+    "objectID": "index.html#install-the-quarto-executable",
+    "href": "index.html#install-the-quarto-executable",
+    "title": "Introduction to Quarto",
+    "section": "Install the Quarto Executable",
+    "text": "Install the Quarto Executable\n\nQuarto.org"
+  },
+  {
+    "objectID": "index.html#start-with-a-code-editor",
+    "href": "index.html#start-with-a-code-editor",
+    "title": "Introduction to Quarto",
+    "section": "Start with a Code Editor",
+    "text": "Start with a Code Editor\n\nPositron (built in)\nRStudio\nVisual Studio Code\nJupyterLab\n\nInstall the appropriate plugin"
+  },
+  {
+    "objectID": "index.html#yaml",
+    "href": "index.html#yaml",
+    "title": "Introduction to Quarto",
+    "section": "YAML",
+    "text": "YAML\n\nMarkup Language that is at the front of a quarto document\nHow you specify options in Quarto\nConsist of parameter name/values\nParameters can be nested\n\n---\ntitle: \"Introduction to Quarto\"\nauthor: Ted Laderas\ndate: 12/07/2026\nformat: docx\n---"
+  },
+  {
+    "objectID": "index.html#quarto-live",
+    "href": "index.html#quarto-live",
+    "title": "Introduction to Quarto",
+    "section": "Quarto-live",
+    "text": "Quarto-live\nRunnable R/Python code in your web-browser\nhttps://laderast.github.io/degrees_of_freedom"
+  },
+  {
+    "objectID": "index.html#get-help-from-llms",
+    "href": "index.html#get-help-from-llms",
+    "title": "Introduction to Quarto",
+    "section": "Get Help from LLMs",
+    "text": "Get Help from LLMs\n\nDon’t try to write the YAML by hand; ask your friendly LLM:\n\n\nMake the YAML for a quarto powerpoint document. Use the current date, and title it “Making Plans with Quarto”"
+  },
+  {
+    "objectID": "index.html#some-things-you-can-do-with-quarto",
+    "href": "index.html#some-things-you-can-do-with-quarto",
+    "title": "Introduction to Quarto",
+    "section": "Some things you can do with Quarto",
+    "text": "Some things you can do with Quarto\n\nTab Panels\nCode Highlighting"
+  },
+  {
+    "objectID": "index.html#what-does-text-look-like-in-quarto",
+    "href": "index.html#what-does-text-look-like-in-quarto",
+    "title": "Introduction to Quarto",
+    "section": "What does text look like in quarto?",
+    "text": "What does text look like in quarto?\n\nPlain text, formatted with what is called Markdown\n\n# Title of my report\n\nThis is some explanatory text with a list\n\n- The first item, with **bolding**\n- The second item with *italics*"
+  },
+  {
+    "objectID": "index.html#one-quarto-doc-multiple-outputs",
+    "href": "index.html#one-quarto-doc-multiple-outputs",
+    "title": "Introduction to Quarto",
+    "section": "One Quarto Doc, Multiple Outputs",
+    "text": "One Quarto Doc, Multiple Outputs\n\n\n\n\n\nQuarto Output\n\n\n\n\nWord Docs\nPowerpoints\nWebpages\nManuscripts\nDashboards\n\n\nThe Unreasonable Effectiveness of Quarto"
+  },
+  {
+    "objectID": "index.html#title-of-my-report",
+    "href": "index.html#title-of-my-report",
+    "title": "Introduction to Quarto",
+    "section": "Title of my report",
+    "text": "Title of my report\nThis is some explanatory text with a list\n\nThe first item, with bolding\nThe second item with italics"
+  },
+  {
+    "objectID": "index.html#start-rendering",
+    "href": "index.html#start-rendering",
+    "title": "Introduction to Quarto",
+    "section": "Start Rendering",
+    "text": "Start Rendering\n\nThere is a preview or Render button at the top of your doc\nCan also Render with quarto standalone on command line:\n\nquarto render my_document.qmd"
+  },
+  {
+    "objectID": "index.html#quarto-formats",
+    "href": "index.html#quarto-formats",
+    "title": "Introduction to Quarto",
+    "section": "2. Quarto Formats",
+    "text": "2. Quarto Formats\n\n\n\nQuarto\nOutput Type\n\n\n\n\nformat: html\nHTML\n\n\nformat: pdf\nPDF\n\n\nformat: docx\nWord\n\n\nformat: revealjs\nSlides\n\n\nformat: pptx\nPowerPoint\n\n\n\nQuarto Article Layout\n\n\nhttps://quarto.org/docs/faq/rmarkdown.html"
+  },
+  {
+    "objectID": "index.html#websites-organize-your-documen-ts-_quarto.yml-for-websites",
+    "href": "index.html#websites-organize-your-documen-ts-_quarto.yml-for-websites",
+    "title": "Introduction to Quarto",
+    "section": "Websites: organize your documen ts _quarto.yml for websites",
+    "text": "Websites: organize your documen ts _quarto.yml for websites\n\nControls navigation and visibility of documents\n\n\n\n\n_quarto.yml\n\nproject:\n  type: website\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb #works for Jupyter notebooks!"
+  },
+  {
+    "objectID": "demo.html",
+    "href": "demo.html",
+    "title": "A Quarto Example Using Penguins",
+    "section": "",
+    "text": "library(tidyverse)\n\n-- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --\nv dplyr     1.2.1     v readr     2.2.0\nv forcats   1.0.1     v stringr   1.6.0\nv ggplot2   4.0.3     v tibble    3.3.1\nv lubridate 1.9.5     v tidyr     1.3.2\nv purrr     1.2.2     \n-- Conflicts ------------------------------------------ tidyverse_conflicts() --\nx dplyr::filter() masks stats::filter()\nx dplyr::lag()    masks stats::lag()\ni Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(palmerpenguins)\n\n\nAttaching package: 'palmerpenguins'\n\nThe following objects are masked from 'package:datasets':\n\n    penguins, penguins_raw\n\nlibrary(janitor)\n\n\nAttaching package: 'janitor'\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\ndata(penguins)\nThere are 124 penguins of Dream Island catalogued this year."
+  },
+  {
+    "objectID": "demo.html#how-are-penguins",
+    "href": "demo.html#how-are-penguins",
+    "title": "A Quarto Example Using Penguins",
+    "section": "How are Penguins",
+    "text": "How are Penguins\nThis is the breakdown of species by island:\n\npenguins |&gt;\n    tabyl(island, species)\n\n    island Adelie Chinstrap Gentoo\n    Biscoe     44         0    124\n     Dream     56        68      0\n Torgersen     52         0      0"
+  },
+  {
+    "objectID": "demo.html#beaks-by-island",
+    "href": "demo.html#beaks-by-island",
+    "title": "A Quarto Example Using Penguins",
+    "section": "Beaks by Island",
+    "text": "Beaks by Island\nHere is a plot of beak length by beak depth, colored by species:"
+  },
+  {
+    "objectID": "demo.html#how-are-penguins-separated-by-species",
+    "href": "demo.html#how-are-penguins-separated-by-species",
+    "title": "A Quarto Example Using Penguins",
+    "section": "How are Penguins separated by species?",
+    "text": "How are Penguins separated by species?\nThis is the breakdown of species by island:\n\n\n     island Adelie Chinstrap Gentoo\n1    Biscoe     44         0    124\n2     Dream     56        68      0\n3 Torgersen     52         0      0"
+  },
+  {
+    "objectID": "index.html#websites-organize-your-documents",
+    "href": "index.html#websites-organize-your-documents",
+    "title": "Introduction to Quarto",
+    "section": "Websites: organize your documents",
+    "text": "Websites: organize your documents\n\nControls navigation and visibility of documents\n\n\n\n\n_quarto.yml\n\nproject:\n  type: website\n\nwebsite:\n  title: \"Ted Laderas, PhD\"\n  description: \"Ted's R and Teaching Blog\"\n  navbar:\n    right:\n      - teaching.qmd\n      - articles.rmd\n      - blog.qmd\n      - talks.qmd\n      - notebook.ipynb #works for Jupyter notebooks!"
+  },
+  {
+    "objectID": "index.html#social-implications-of-quarto",
+    "href": "index.html#social-implications-of-quarto",
+    "title": "Introduction to Quarto",
+    "section": "Social Implications of Quarto",
+    "text": "Social Implications of Quarto\n\nData Scientists / Statisticians can work in their preferred language\nCan hand off data to different languages"
+  }
+]
